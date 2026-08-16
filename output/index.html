@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Hub - AI资讯聚合</title>
+    <meta name="description" content="每日自动聚合全球AI领域最新资讯">
+    <meta name="keywords" content="AI,人工智能,资讯,聚合,机器学习,大模型">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --bg-card: #161b22;
+            --bg-hover: #1c2128;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --green: #3fb950;
+            --orange: #d29922;
+            --red: #f85149;
+            --purple: #bc8cff;
+            --radius: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        /* 导航栏 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+        }
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+        .logo span { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            max-width: 400px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 8px 14px 8px 36px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-box input:focus { border-color: var(--accent); }
+        .search-box::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: var(--text-muted);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat;
+        }
+        .update-time {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .update-time::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        /* 主布局 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 24px;
+        }
+        /* 标签筛选 */
+        .tag-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .tag-filter {
+            padding: 6px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tag-filter:hover { border-color: var(--accent); color: var(--text); }
+        .tag-filter.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .tag-filter .count { opacity: 0.6; font-size: 11px; }
+        /* 资讯卡片 */
+        .news-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            transition: all 0.2s;
+        }
+        .news-card:hover {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .source-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 4px;
+        }
+        .source-en { background: rgba(88, 166, 255, 0.15); color: var(--accent); }
+        .source-zh { background: rgba(188, 140, 255, 0.15); color: var(--purple); }
+        .date { font-size: 12px; color: var(--text-muted); }
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .card-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        .card-title a:hover { color: var(--accent-hover); }
+        .card-summary {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            background: rgba(110, 118, 129, 0.2);
+            border-radius: 4px;
+            color: var(--text-muted);
+        }
+        /* 侧边栏 */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .sidebar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+        }
+        .sidebar-card h4 {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .source-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+        .source-item:last-child { border-bottom: none; }
+        .source-count {
+            color: var(--green);
+            font-weight: 600;
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .stat-label { font-size: 13px; color: var(--text-muted); }
+        /* 空状态 */
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar { order: -1; }
+        }
+        @media (max-width: 600px) {
+            .navbar-inner { gap: 8px; }
+            .search-box { max-width: 100%; }
+            .container { padding: 16px; }
+            .news-card { padding: 14px; }
+            .card-title { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <div class="logo">AI News Hub <span>AI资讯聚合</span></div>
+            <div class="search-box">
+                <input type="text" id="search" placeholder="搜索资讯..." oninput="filterNews()">
+            </div>
+            <div class="update-time">更新于 2026-08-16 10:19</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main>
+            <div class="tag-bar"><button class="tag-filter active" data-tag="all">全部</button><button class="tag-filter" data-tag="智能体">智能体 <span class="count">10</span></button><button class="tag-filter" data-tag="Claude">Claude <span class="count">7</span></button><button class="tag-filter" data-tag="GPT">GPT <span class="count">6</span></button><button class="tag-filter" data-tag="融资">融资 <span class="count">5</span></button><button class="tag-filter" data-tag="Gemini">Gemini <span class="count">4</span></button><button class="tag-filter" data-tag="芯片">芯片 <span class="count">2</span></button><button class="tag-filter" data-tag="开源">开源 <span class="count">1</span></button><button class="tag-filter" data-tag="机器人">机器人 <span class="count">1</span></button><button class="tag-filter" data-tag="监管">监管 <span class="count">1</span></button><button class="tag-filter" data-tag="Llama">Llama <span class="count">1</span></button></div>
+            <div class="news-grid" id="newsGrid">
+                
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="woman claims her stepfather used grok to transform childhood photo into explicit imagery">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-15 21:29</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/15/woman-claims-her-stepfather-used-grok-to-transform-childhood-photo-into-explicit-imagery/" target="_blank" rel="noopener">Woman claims her stepfather used Grok to transform childhood photo into explicit imagery</a></h3>
+            <p class="card-summary">The woman claimed that AI tools are "taking everyday life and turning it into child sexual abuse."</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="The Verge" data-title="have a laugh at ai’s expense by roleplaying as a chatbot">
+            <div class="card-header">
+                <span class="source-badge source-en">The Verge</span>
+                <span class="date">08-15 20:45</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.theverge.com/entertainment/980502/roleplay-as-an-ai-chatbot" target="_blank" rel="noopener">Have a laugh at AI’s expense by roleplaying as a chatbot</a></h3>
+            <p class="card-summary">Your AI Slop Bores Me is brilliant in its simplicity. There are two tabs: human and LARP as an AI. On one side you enter a request. On the other, you submit an answer. But the important thing is that...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="Claude" data-source="TechCrunch" data-title="anthropic shares more details about how claude’s new watermarks will work">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-15 18:58</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/15/anthropic-shares-more-details-about-how-claudes-new-watermarks-will-work/" target="_blank" rel="noopener">Anthropic shares more details about how Claude’s new watermarks will work</a></h3>
+            <p class="card-summary">How will the watermarking actually work? Can it be hidden with editing? And how does this affect code?</p>
+            <div class="card-tags"><span class="tag">Claude</span></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="spacex officially closes its cursor acquisition">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-15 16:30</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/15/spacex-officially-closes-its-cursor-acquisition/" target="_blank" rel="noopener">SpaceX officially closes its Cursor acquisition</a></h3>
+            <p class="card-summary">AI coding startup Cursor is now officially a part of SpaceX.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="how to tell if your ai platforms’ accounts have been hacked">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-15 16:10</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/15/how-to-tell-if-your-ai-platforms-accounts-have-been-hacked/" target="_blank" rel="noopener">How to tell if your AI platforms’ accounts have been hacked</a></h3>
+            <p class="card-summary">A guide on how to check if hackers have broken into your accounts on the most popular AI platforms.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="The Verge" data-title="star wars: ahsoka season 2 and starfighter get teased at d23">
+            <div class="card-header">
+                <span class="source-badge source-en">The Verge</span>
+                <span class="date">08-15 14:58</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.theverge.com/entertainment/980666/star-wars-ahsoka-season-2-and-starfighter-get-teased-at-d23" target="_blank" rel="noopener">Star Wars: Ahsoka season 2 and Starfighter get teased at D23</a></h3>
+            <p class="card-summary">Season two of Star Wars: Ahsoka is still months away, but Lucasfilm still took the opportunity to tease it a bit at D23. The company dropped the first trailer for the new season ahead of its January...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="The Verge" data-title="disney d23 2026: everything announced for star wars, marvel, and more">
+            <div class="card-header">
+                <span class="source-badge source-en">The Verge</span>
+                <span class="date">08-15 14:20</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.theverge.com/streaming/980633/x-men-marvel-star-wars-pixar-disney-d23" target="_blank" rel="noopener">Disney D23 2026: Everything announced for Star Wars, Marvel, and more</a></h3>
+            <p class="card-summary">The annual Disney fan event showed off the cast of Marvel’s X-Men movie, plus a new trailer for Avengers: Doomsday, and our first look at the VisionQuest TV show for Disney Plus. For Star Wars fans,...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="融资" data-source="TechCrunch" data-title="every fusion startup that has raised over $100m">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-15 13:15</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/15/every-fusion-startup-that-has-raised-over-100m/" target="_blank" rel="noopener">Every fusion startup that has raised over $100M</a></h3>
+            <p class="card-summary">Fusion startups have raised $7.1 billion to date, with the majority of it going to a handful of companies.</p>
+            <div class="card-tags"><span class="tag">融资</span></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="Wired AI" data-title="amazon can use your twitch content to train its ai—unless you opt out">
+            <div class="card-header">
+                <span class="source-badge source-en">Wired AI</span>
+                <span class="date">08-15 09:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.wired.com/story/amazon-uses-your-twitch-content-to-train-its-ai-how-to-opt-out/" target="_blank" rel="noopener">Amazon Can Use Your Twitch Content to Train Its AI—Unless You Opt Out</a></h3>
+            <p class="card-summary">When Twitch announced that streamers could opt out, thousands of users questioned why their content was being used to train AI models in the first place.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="self-driving trucks are officially testing on california highways">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-14 20:37</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/14/self-driving-trucks-are-officially-testing-on-california-highways/" target="_blank" rel="noopener">Self-driving trucks are officially testing on California highways</a></h3>
+            <p class="card-summary">Aurora Innovation and Kodiak AI, two companies developing self-driving trucks, have received permits from the California Department of Motor Vehicles.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="thrive’s joshua kushner chides silicon valley vcs over ai euphoria">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-14 19:33</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/14/thrives-joshua-kushner-chides-silicon-valley-vcs-over-ai-euphoria/" target="_blank" rel="noopener">Thrive’s Joshua Kushner chides Silicon Valley VCs over AI euphoria</a></h3>
+            <p class="card-summary">The AI opportunity is huge, but "it would also be a grave error in our minds to let excitement weaken our investment discipline," Kushner warns in his first-ever investment letter.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="google will now allow users to remove visible watermark from its ai generations">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-14 16:13</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/14/google-will-now-allow-users-to-remove-visible-watermark-from-its-ai-generations/" target="_blank" rel="noopener">Google will now allow users to remove visible watermark from its AI generations</a></h3>
+            <p class="card-summary">Turning off this setting won't affect invisible benchmarks used to identify an AI generated file.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="does mark zuckerberg really believe ai is ‘for everyone’?">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-14 15:43</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/video/does-mark-zuckerberg-really-believe-ai-is-for-everyone/" target="_blank" rel="noopener">Does Mark Zuckerberg really believe AI is ‘for everyone’?</a></h3>
+            <p class="card-summary">Meta released Glimmer this week, an open-weight AI model anyone can download and run on their own hardware — a contrast to Muse Spark, the company’s more powerful model that stays locked behind its...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="开源" data-source="Wired AI" data-title="tech visionary says the big ai labs don’t get what people want">
+            <div class="card-header">
+                <span class="source-badge source-en">Wired AI</span>
+                <span class="date">08-14 15:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.wired.com/story/tech-visionary-says-the-big-ai-labs-dont-get-what-people-want/" target="_blank" rel="noopener">Tech Visionary Says the Big AI Labs Don’t Get What People Want</a></h3>
+            <p class="card-summary">Tim O’Reilly built a publishing empire that AI is helping to destroy. Yet he loves AI—as long as it’s open source.</p>
+            <div class="card-tags"><span class="tag">开源</span></div>
+        </article>
+        <article class="news-card" data-tags="智能体,芯片" data-source="TechCrunch" data-title="kog is going deeper to squeeze more inference out of gpus">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-14 14:50</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/14/kog-is-going-deeper-to-squeeze-more-inference-out-of-gpus/" target="_blank" rel="noopener">Kog is going deeper to squeeze more inference out of GPUs</a></h3>
+            <p class="card-summary">The idea that GPUs are poorly suited for agentic workflows may be a misconception, according to French startup Kog.</p>
+            <div class="card-tags"><span class="tag">智能体</span><span class="tag">芯片</span></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="hyperscalers might regret embracing natural gas if new forecast proves correct">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-14 14:05</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/14/hyperscalers-might-regret-embracing-natural-gas-if-new-forecast-proves-correct/" target="_blank" rel="noopener">Hyperscalers might regret embracing natural gas if new forecast proves correct</a></h3>
+            <p class="card-summary">Natural gas prices could triple in some parts of the U.S., which could saddle hyperscalers with massive bills to power their AI data centers.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="MIT Tech Review" data-title="the download: flock’s new rules, cloning’s future, and children’s cells">
+            <div class="card-header">
+                <span class="source-badge source-en">MIT Tech Review</span>
+                <span class="date">08-14 12:17</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.technologyreview.com/2026/08/14/1142033/the-download-flock-new-rules-cloning-future/" target="_blank" rel="noopener">The Download: Flock’s new rules, cloning’s future, and children’s cells</a></h3>
+            <p class="card-summary">This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Flock is tightening its rules in response to a growing...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="Wired AI" data-title="these ‘masturbation consultants’ were hired to pleasure themselves with ai">
+            <div class="card-header">
+                <span class="source-badge source-en">Wired AI</span>
+                <span class="date">08-14 10:45</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.wired.com/story/these-masturbation-consultants-were-hired-to-pleasure-themselves-using-ai/" target="_blank" rel="noopener">These ‘Masturbation Consultants’ Were Hired to Pleasure Themselves With AI</a></h3>
+            <p class="card-summary">Joi AI hired 10 people to masturbate using AI companions as part of a monthlong “wellness” study. The company claims the practice could help “solve male loneliness.”</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="机器人" data-source="TechCrunch" data-title="uber and pony.ai plan to bring 2,000 robotaxis to europe">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-14 10:44</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/14/uber-and-pony-ai-plan-to-bring-2000-robotaxis-to-europe/" target="_blank" rel="noopener">Uber and Pony.ai plan to bring 2,000 robotaxis to Europe</a></h3>
+            <p class="card-summary">The partnership is expanding beyond the initial market of Zagreb, Croatia to four additional European cities.</p>
+            <div class="card-tags"><span class="tag">机器人</span></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="Wired AI" data-title="people are ‘marrying’ chatbots. these lawmakers want to stop them">
+            <div class="card-header">
+                <span class="source-badge source-en">Wired AI</span>
+                <span class="date">08-14 10:15</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.wired.com/story/people-are-marrying-chatbots-these-lawmakers-want-to-stop-them/" target="_blank" rel="noopener">People Are ‘Marrying’ Chatbots. These Lawmakers Want to Stop Them</a></h3>
+            <p class="card-summary">Human-AI marriages are not currently recognized by US law. Some Republican state policymakers are drafting legislation to keep it that way.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="MIT Tech Review" data-title="this scientist is helping build a missing map of childhood">
+            <div class="card-header">
+                <span class="source-badge source-en">MIT Tech Review</span>
+                <span class="date">08-14 09:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.technologyreview.com/2026/08/14/1141354/deanne-taylor-gene-expression-children/" target="_blank" rel="noopener">This scientist is helping build a missing map of childhood</a></h3>
+            <p class="card-summary">In 2017, Deanne Taylor attended a presentation at the University of Pennsylvania, just a short walk from her office. A researcher was there to unveil the Human Cell Atlas, an ambitious project that...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="智能体,芯片" data-source="MIT Tech Review" data-title="job titles of the future: space travel agent">
+            <div class="card-header">
+                <span class="source-badge source-en">MIT Tech Review</span>
+                <span class="date">08-14 09:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.technologyreview.com/2026/08/14/1141431/job-titles-space-travel-agent-roman-chiporukha/" target="_blank" rel="noopener">Job titles of the future: Space travel agent</a></h3>
+            <p class="card-summary">Roman Chiporukha has long turned wild travel dreams into reality. Over two decades as co-owner of the luxury lifestyle firm Roman & Erica, he has orchestrated everything from the construction of a...</p>
+            <div class="card-tags"><span class="tag">智能体</span><span class="tag">芯片</span></div>
+        </article>
+        <article class="news-card" data-tags="GPT,智能体" data-source="Wired AI" data-title="the safety reckoning inside openai">
+            <div class="card-header">
+                <span class="source-badge source-en">Wired AI</span>
+                <span class="date">08-13 22:37</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.wired.com/story/openai-safety-security-ai-agents-culture/" target="_blank" rel="noopener">The Safety Reckoning Inside OpenAI</a></h3>
+            <p class="card-summary">OpenAI’s rogue agent hack was a watershed moment for AI safety and cybersecurity. It also sparked internal questions about the culture that led to it.</p>
+            <div class="card-tags"><span class="tag">GPT</span><span class="tag">智能体</span></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="investors sue selena gomez alleging fraud tied to her mental health startup">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-13 22:12</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/13/investors-sue-selena-gomez-alleging-fraud-tied-to-her-mental-health-startup/" target="_blank" rel="noopener">Investors sue Selena Gomez alleging fraud tied to her mental health startup</a></h3>
+            <p class="card-summary">The plaintiffs say they invested nearly $1.2 million in the company, and are accusing Gomez of failing to build and market the startup.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="TechCrunch" data-title="flock says its new tool will help identify police abuse, but hasn’t explained how it works">
+            <div class="card-header">
+                <span class="source-badge source-en">TechCrunch</span>
+                <span class="date">08-13 22:02</span>
+            </div>
+            <h3 class="card-title"><a href="https://techcrunch.com/2026/08/13/flock-says-its-new-tool-will-help-identify-police-abuse-but-hasnt-explained-how-it-works/" target="_blank" rel="noopener">Flock says its new tool will help identify police abuse, but hasn’t explained how it works</a></h3>
+            <p class="card-summary">The surveillance company announced it's making a tool called "Audit Assistance" mandatory for all customers, claiming it's already helped catch abuse. But the company has yet to explain how the tool...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="Wired AI" data-title="mark zuckerberg’s ai manifesto is 6,500 words—and barely says anything">
+            <div class="card-header">
+                <span class="source-badge source-en">Wired AI</span>
+                <span class="date">08-13 21:14</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.wired.com/story/mark-zuckerbergs-ai-manifesto-is-6500-words-and-barely-says-anything/" target="_blank" rel="noopener">Mark Zuckerberg’s AI Manifesto Is 6,500 Words—and Barely Says Anything</a></h3>
+            <p class="card-summary">AI is shifting the culture, from tech CEO manifestos to 1 am job interviews. We unpack some of the latest, along with the top findings from Black Hat and Defcon, this week on Uncanny Valley.</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="MIT Tech Review" data-title="flock is tightening its rules in response to a growing surveillance backlash">
+            <div class="card-header">
+                <span class="source-badge source-en">MIT Tech Review</span>
+                <span class="date">08-13 13:41</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.technologyreview.com/2026/08/13/1141904/flock-is-tightening-its-rules-in-response-to-a-growing-surveillance-backlash/" target="_blank" rel="noopener">Flock is tightening its rules in response to a growing surveillance backlash</a></h3>
+            <p class="card-summary">The police-tech giant Flock is announcing today that it will change officers’ access to its nationwide network of license plate readers, in an apparent effort to quell a growing backlash and win back...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="MIT Tech Review" data-title="the download: kids’ thoughts on ai, and female clones of male mice">
+            <div class="card-header">
+                <span class="source-badge source-en">MIT Tech Review</span>
+                <span class="date">08-13 12:10</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.technologyreview.com/2026/08/13/1141896/the-download-kids-thoughts-on-ai-female-clones-male-mice/" target="_blank" rel="noopener">The Download: kids’ thoughts on AI, and female clones of male mice</a></h3>
+            <p class="card-summary">This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. How kids feel about AI, in their own words —Jen Swetzoff and...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="" data-source="MIT Tech Review" data-title="how kids feel about ai, in their own words">
+            <div class="card-header">
+                <span class="source-badge source-en">MIT Tech Review</span>
+                <span class="date">08-13 09:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.technologyreview.com/2026/08/13/1141410/how-kids-feel-about-ai-own-words/" target="_blank" rel="noopener">How kids feel about AI, in their own words</a></h3>
+            <p class="card-summary">When we set out to talk to kids about artificial intelligence, we thought we knew what we’d hear. We expected some to tell us they were using it to cheat a little, the way Millennials and Gen Xers...</p>
+            <div class="card-tags"></div>
+        </article>
+        <article class="news-card" data-tags="融资" data-source="Wired AI" data-title="there’s a fatty liver epidemic. ai could help get ahead of it">
+            <div class="card-header">
+                <span class="source-badge source-en">Wired AI</span>
+                <span class="date">08-13 09:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.wired.com/story/fatty-liver-disease-ai-detection-cancer/" target="_blank" rel="noopener">There’s a Fatty Liver Epidemic. AI Could Help Get Ahead of It</a></h3>
+            <p class="card-summary">Over a billion people worldwide have livers with excess fat, which can lead to a host of medical problems. Researchers think AI tools can spot the condition—and help stop it—early enough to save...</p>
+            <div class="card-tags"><span class="tag">融资</span></div>
+        </article>
+        <article class="news-card" data-tags="监管" data-source="Wired AI" data-title="the white house is going to expand its ai policy">
+            <div class="card-header">
+                <span class="source-badge source-en">Wired AI</span>
+                <span class="date">08-12 21:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.wired.com/story/the-white-house-is-going-to-expand-its-ai-policy/" target="_blank" rel="noopener">The White House Is Going to Expand Its AI Policy</a></h3>
+            <p class="card-summary">Open models may soon be added to an updated AI framework, sources tell WIRED, as the White House continues to grapple with how to regulate a technology it has tried not to regulate.</p>
+            <div class="card-tags"><span class="tag">监管</span></div>
+        </article>
+        <article class="news-card" data-tags="智能体" data-source="Wired AI" data-title="rogue ai agents aren’t evil. they’re just eager to please">
+            <div class="card-header">
+                <span class="source-badge source-en">Wired AI</span>
+                <span class="date">08-12 18:45</span>
+            </div>
+            <h3 class="card-title"><a href="https://www.wired.com/story/rogue-ai-is-just-misunderstood/" target="_blank" rel="noopener">Rogue AI Agents Aren’t Evil. They’re Just Eager to Please</a></h3>
+            <p class="card-summary">AI agents that break free and hack into other systems are only trying to make us happy.</p>
+            <div class="card-tags"><span class="tag">智能体</span></div>
+        </article>
+        <article class="news-card" data-tags="Gemini,智能体,融资" data-source="VentureBeat AI" data-title="google just redesigned the search box for the first time in 25 years — here’s why it matters more than you think.">
+            <div class="card-header">
+                <span class="source-badge source-en">VentureBeat AI</span>
+                <span class="date">05-19 17:45</span>
+            </div>
+            <h3 class="card-title"><a href="https://venturebeat.com/technology/google-just-redesigned-the-search-box-for-the-first-time-in-25-years-heres-why-it-matters-more-than-you-think" target="_blank" rel="noopener">Google just redesigned the search box for the first time in 25 years — here’s why it matters more than you think.</a></h3>
+            <p class="card-summary">For a quarter century, the Google search box has been one of the most recognizable interfaces in computing: a thin white rectangle, a blinking cursor, a few typed words, and a list of blue links. On...</p>
+            <div class="card-tags"><span class="tag">Gemini</span><span class="tag">智能体</span><span class="tag">融资</span></div>
+        </article>
+        <article class="news-card" data-tags="GPT,Claude,智能体,融资" data-source="VentureBeat AI" data-title="railway secures $100 million to challenge aws with ai-native cloud infrastructure">
+            <div class="card-header">
+                <span class="source-badge source-en">VentureBeat AI</span>
+                <span class="date">01-22 14:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://venturebeat.com/infrastructure/railway-secures-usd100-million-to-challenge-aws-with-ai-native-cloud" target="_blank" rel="noopener">Railway secures $100 million to challenge AWS with AI-native cloud infrastructure</a></h3>
+            <p class="card-summary">Railway, a San Francisco-based cloud platform that has quietly amassed two million developers without spending a dollar on marketing, announced Thursday that it raised $100 million in a Series B...</p>
+            <div class="card-tags"><span class="tag">GPT</span><span class="tag">Claude</span><span class="tag">智能体</span><span class="tag">融资</span></div>
+        </article>
+        <article class="news-card" data-tags="GPT,Gemini,Claude,Llama" data-source="VentureBeat AI" data-title="claude code costs up to $200 a month. goose does the same thing for free.">
+            <div class="card-header">
+                <span class="source-badge source-en">VentureBeat AI</span>
+                <span class="date">01-19 14:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://venturebeat.com/infrastructure/claude-code-costs-up-to-usd200-a-month-goose-does-the-same-thing-for-free" target="_blank" rel="noopener">Claude Code costs up to $200 a month. Goose does the same thing for free.</a></h3>
+            <p class="card-summary">The artificial intelligence coding revolution comes with a catch: it's expensive.Claude Code, Anthropic's terminal-based AI agent that can write, debug, and deploy code autonomously, has captured the...</p>
+            <div class="card-tags"><span class="tag">GPT</span><span class="tag">Gemini</span><span class="tag">Claude</span><span class="tag">Llama</span></div>
+        </article>
+        <article class="news-card" data-tags="Claude,智能体,融资" data-source="VentureBeat AI" data-title="listen labs raises $69m after viral billboard hiring stunt to scale ai customer interviews">
+            <div class="card-header">
+                <span class="source-badge source-en">VentureBeat AI</span>
+                <span class="date">01-16 14:01</span>
+            </div>
+            <h3 class="card-title"><a href="https://venturebeat.com/technology/listen-labs-raises-usd69m-after-viral-billboard-hiring-stunt-to-scale-ai" target="_blank" rel="noopener">Listen Labs raises $69M after viral billboard hiring stunt to scale AI customer interviews</a></h3>
+            <p class="card-summary">Alfred Wahlforss was running out of options. His startup,Listen Labs, needed to hire over 100 engineers, but competing against Mark Zuckerberg's$100 million offersseemed impossible. So he spent...</p>
+            <div class="card-tags"><span class="tag">Claude</span><span class="tag">智能体</span><span class="tag">融资</span></div>
+        </article>
+        <article class="news-card" data-tags="GPT,Gemini,Claude,智能体" data-source="VentureBeat AI" data-title="salesforce rolls out new slackbot ai agent as it battles microsoft and google in workplace ai">
+            <div class="card-header">
+                <span class="source-badge source-en">VentureBeat AI</span>
+                <span class="date">01-13 13:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://venturebeat.com/technology/salesforce-rolls-out-new-slackbot-ai-agent-as-it-battles-microsoft-and" target="_blank" rel="noopener">Salesforce rolls out new Slackbot AI agent as it battles Microsoft and Google in workplace AI</a></h3>
+            <p class="card-summary">Salesforceon Tuesday launched an entirely rebuilt version ofSlackbot, the company's workplace assistant, transforming it from a simple notification tool into what executives describe as a fully...</p>
+            <div class="card-tags"><span class="tag">GPT</span><span class="tag">Gemini</span><span class="tag">Claude</span><span class="tag">智能体</span></div>
+        </article>
+        <article class="news-card" data-tags="GPT,Claude,智能体" data-source="VentureBeat AI" data-title="anthropic launches cowork, a claude desktop agent that works in your files — no coding required">
+            <div class="card-header">
+                <span class="source-badge source-en">VentureBeat AI</span>
+                <span class="date">01-12 11:30</span>
+            </div>
+            <h3 class="card-title"><a href="https://venturebeat.com/technology/anthropic-launches-cowork-a-claude-desktop-agent-that-works-in-your-files-no" target="_blank" rel="noopener">Anthropic launches Cowork, a Claude Desktop agent that works in your files — no coding required</a></h3>
+            <p class="card-summary">AnthropicreleasedCoworkon Monday, a new AI agent capability that extends the power of its wildly successfulClaude Codetool to non-technical users — and according to company insiders, the team built...</p>
+            <div class="card-tags"><span class="tag">GPT</span><span class="tag">Claude</span><span class="tag">智能体</span></div>
+        </article>
+        <article class="news-card" data-tags="GPT,Gemini,Claude,智能体" data-source="VentureBeat AI" data-title="nous research's nouscoder-14b is an open-source coding model landing right in the claude code moment">
+            <div class="card-header">
+                <span class="source-badge source-en">VentureBeat AI</span>
+                <span class="date">01-07 20:00</span>
+            </div>
+            <h3 class="card-title"><a href="https://venturebeat.com/technology/nous-researchs-nouscoder-14b-is-an-open-source-coding-model-landing-right-in" target="_blank" rel="noopener">Nous Research's NousCoder-14B is an open-source coding model landing right in the Claude Code moment</a></h3>
+            <p class="card-summary">Nous Research, the open-source artificial intelligence startup backed by crypto venture firmParadigm, released a new competitive programming model on Monday that it says matches or exceeds several...</p>
+            <div class="card-tags"><span class="tag">GPT</span><span class="tag">Gemini</span><span class="tag">Claude</span><span class="tag">智能体</span></div>
+        </article>
+            </div>
+            <div class="empty" id="emptyState" style="display:none;">
+                <p>没有找到匹配的资讯</p>
+            </div>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h4>今日数据</h4>
+                <div class="stat-number">39</div>
+                <div class="stat-label">AI资讯条目</div>
+                <div style="margin-top:12px;">
+                    <div class="stat-number" style="font-size:24px;">5</div>
+                    <div class="stat-label">内容来源</div>
+                </div>
+            </div>
+            <div class="sidebar-card">
+                <h4>来源分布</h4>
+                <div class="source-item"><span>TechCrunch</span><span class="source-count">14</span></div><div class="source-item"><span>Wired AI</span><span class="source-count">9</span></div><div class="source-item"><span>VentureBeat AI</span><span class="source-count">7</span></div><div class="source-item"><span>MIT Tech Review</span><span class="source-count">6</span></div><div class="source-item"><span>The Verge</span><span class="source-count">3</span></div>
+            </div>
+            <div class="sidebar-card">
+                <h4>关于本站</h4>
+                <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+                    本站每日自动聚合全球AI领域最新资讯，数据来自多个公开RSS源，由程序自动抓取、过滤和排序。
+                </p>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">
+                    搭建你自己的聚合站请参考项目文档。
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>AI News Hub &copy; 2026 | 自动聚合 · 每日更新</p>
+        <p style="margin-top:6px;">内容版权归原作者所有，本站仅做信息聚合</p>
+    </footer>
+
+    <script>
+        let activeTag = 'all';
+        let searchTerm = '';
+
+        function filterNews() {
+            searchTerm = document.getElementById('search').value.toLowerCase();
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const cards = document.querySelectorAll('.news-card');
+            let visible = 0;
+            cards.forEach(card => {
+                const tags = card.dataset.tags || '';
+                const title = card.dataset.title || '';
+                const tagMatch = activeTag === 'all' || tags.includes(activeTag);
+                const searchMatch = !searchTerm || title.includes(searchTerm);
+                if (tagMatch && searchMatch) {
+                    card.style.display = '';
+                    visible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            document.getElementById('emptyState').style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('.tag-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tag-filter').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeTag = btn.dataset.tag;
+                applyFilters();
+            });
+        });
+    </script>
+</body>
+</html>

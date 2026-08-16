@@ -1,0 +1,529 @@
+{
+  "update_time": "2026-08-16T10:19:20.223695",
+  "article_count": 39,
+  "articles": [
+    {
+      "title": "Woman claims her stepfather used Grok to transform childhood photo into explicit imagery",
+      "summary": "The woman claimed that AI tools are \"taking everyday life and turning it into child sexual abuse.\"",
+      "link": "https://techcrunch.com/2026/08/15/woman-claims-her-stepfather-used-grok-to-transform-childhood-photo-into-explicit-imagery/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-15T21:29:19+00:00",
+      "date_display": "08-15 21:29",
+      "timestamp": 1786829359.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Have a laugh at AI’s expense by roleplaying as a chatbot",
+      "summary": "Your AI Slop Bores Me is brilliant in its simplicity. There are two tabs: human and LARP as an AI. On one side you enter a request. On the other, you submit an answer. But the important thing is that...",
+      "link": "https://www.theverge.com/entertainment/980502/roleplay-as-an-ai-chatbot",
+      "source": "The Verge",
+      "source_tag": "科技",
+      "date": "2026-08-15T20:45:00+00:00",
+      "date_display": "08-15 20:45",
+      "timestamp": 1786826700.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Anthropic shares more details about how Claude’s new watermarks will work",
+      "summary": "How will the watermarking actually work? Can it be hidden with editing? And how does this affect code?",
+      "link": "https://techcrunch.com/2026/08/15/anthropic-shares-more-details-about-how-claudes-new-watermarks-will-work/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-15T18:58:39+00:00",
+      "date_display": "08-15 18:58",
+      "timestamp": 1786820319.0,
+      "tags": [
+        "Claude"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "SpaceX officially closes its Cursor acquisition",
+      "summary": "AI coding startup Cursor is now officially a part of SpaceX.",
+      "link": "https://techcrunch.com/2026/08/15/spacex-officially-closes-its-cursor-acquisition/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-15T16:30:00+00:00",
+      "date_display": "08-15 16:30",
+      "timestamp": 1786811400.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "How to tell if your AI platforms’ accounts have been hacked",
+      "summary": "A guide on how to check if hackers have broken into your accounts on the most popular AI platforms.",
+      "link": "https://techcrunch.com/2026/08/15/how-to-tell-if-your-ai-platforms-accounts-have-been-hacked/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-15T16:10:00+00:00",
+      "date_display": "08-15 16:10",
+      "timestamp": 1786810200.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Star Wars: Ahsoka season 2 and Starfighter get teased at D23",
+      "summary": "Season two of Star Wars: Ahsoka is still months away, but Lucasfilm still took the opportunity to tease it a bit at D23. The company dropped the first trailer for the new season ahead of its January...",
+      "link": "https://www.theverge.com/entertainment/980666/star-wars-ahsoka-season-2-and-starfighter-get-teased-at-d23",
+      "source": "The Verge",
+      "source_tag": "科技",
+      "date": "2026-08-15T14:58:27+00:00",
+      "date_display": "08-15 14:58",
+      "timestamp": 1786805907.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Disney D23 2026: Everything announced for Star Wars, Marvel, and more",
+      "summary": "The annual Disney fan event showed off the cast of Marvel’s X-Men movie, plus a new trailer for Avengers: Doomsday, and our first look at the VisionQuest TV show for Disney Plus. For Star Wars fans,...",
+      "link": "https://www.theverge.com/streaming/980633/x-men-marvel-star-wars-pixar-disney-d23",
+      "source": "The Verge",
+      "source_tag": "科技",
+      "date": "2026-08-15T14:20:33+00:00",
+      "date_display": "08-15 14:20",
+      "timestamp": 1786803633.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Every fusion startup that has raised over $100M",
+      "summary": "Fusion startups have raised $7.1 billion to date, with the majority of it going to a handful of companies.",
+      "link": "https://techcrunch.com/2026/08/15/every-fusion-startup-that-has-raised-over-100m/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-15T13:15:20+00:00",
+      "date_display": "08-15 13:15",
+      "timestamp": 1786799720.0,
+      "tags": [
+        "融资"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Amazon Can Use Your Twitch Content to Train Its AI—Unless You Opt Out",
+      "summary": "When Twitch announced that streamers could opt out, thousands of users questioned why their content was being used to train AI models in the first place.",
+      "link": "https://www.wired.com/story/amazon-uses-your-twitch-content-to-train-its-ai-how-to-opt-out/",
+      "source": "Wired AI",
+      "source_tag": "AI",
+      "date": "2026-08-15T09:00:00+00:00",
+      "date_display": "08-15 09:00",
+      "timestamp": 1786784400.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Self-driving trucks are officially testing on California highways",
+      "summary": "Aurora Innovation and Kodiak AI, two companies developing self-driving trucks, have received permits from the California Department of Motor Vehicles.",
+      "link": "https://techcrunch.com/2026/08/14/self-driving-trucks-are-officially-testing-on-california-highways/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-14T20:37:49+00:00",
+      "date_display": "08-14 20:37",
+      "timestamp": 1786739869.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Thrive’s Joshua Kushner chides Silicon Valley VCs over AI euphoria",
+      "summary": "The AI opportunity is huge, but \"it would also be a grave error in our minds to let excitement weaken our investment discipline,\" Kushner warns in his first-ever investment letter.",
+      "link": "https://techcrunch.com/2026/08/14/thrives-joshua-kushner-chides-silicon-valley-vcs-over-ai-euphoria/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-14T19:33:00+00:00",
+      "date_display": "08-14 19:33",
+      "timestamp": 1786735980.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Google will now allow users to remove visible watermark from its AI generations",
+      "summary": "Turning off this setting won't affect invisible benchmarks used to identify an AI generated file.",
+      "link": "https://techcrunch.com/2026/08/14/google-will-now-allow-users-to-remove-visible-watermark-from-its-ai-generations/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-14T16:13:40+00:00",
+      "date_display": "08-14 16:13",
+      "timestamp": 1786724020.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Does Mark Zuckerberg really believe AI is ‘for everyone’?",
+      "summary": "Meta released Glimmer this week, an open-weight AI model anyone can download and run on their own hardware — a contrast to Muse Spark, the company’s more powerful model that stays locked behind its...",
+      "link": "https://techcrunch.com/video/does-mark-zuckerberg-really-believe-ai-is-for-everyone/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-14T15:43:28+00:00",
+      "date_display": "08-14 15:43",
+      "timestamp": 1786722208.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Tech Visionary Says the Big AI Labs Don’t Get What People Want",
+      "summary": "Tim O’Reilly built a publishing empire that AI is helping to destroy. Yet he loves AI—as long as it’s open source.",
+      "link": "https://www.wired.com/story/tech-visionary-says-the-big-ai-labs-dont-get-what-people-want/",
+      "source": "Wired AI",
+      "source_tag": "AI",
+      "date": "2026-08-14T15:00:00+00:00",
+      "date_display": "08-14 15:00",
+      "timestamp": 1786719600.0,
+      "tags": [
+        "开源"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Kog is going deeper to squeeze more inference out of GPUs",
+      "summary": "The idea that GPUs are poorly suited for agentic workflows may be a misconception, according to French startup Kog.",
+      "link": "https://techcrunch.com/2026/08/14/kog-is-going-deeper-to-squeeze-more-inference-out-of-gpus/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-14T14:50:11+00:00",
+      "date_display": "08-14 14:50",
+      "timestamp": 1786719011.0,
+      "tags": [
+        "智能体",
+        "芯片"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Hyperscalers might regret embracing natural gas if new forecast proves correct",
+      "summary": "Natural gas prices could triple in some parts of the U.S., which could saddle hyperscalers with massive bills to power their AI data centers.",
+      "link": "https://techcrunch.com/2026/08/14/hyperscalers-might-regret-embracing-natural-gas-if-new-forecast-proves-correct/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-14T14:05:00+00:00",
+      "date_display": "08-14 14:05",
+      "timestamp": 1786716300.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "The Download: Flock’s new rules, cloning’s future, and children’s cells",
+      "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Flock is tightening its rules in response to a growing...",
+      "link": "https://www.technologyreview.com/2026/08/14/1142033/the-download-flock-new-rules-cloning-future/",
+      "source": "MIT Tech Review",
+      "source_tag": "科技",
+      "date": "2026-08-14T12:17:21+00:00",
+      "date_display": "08-14 12:17",
+      "timestamp": 1786709841.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "These ‘Masturbation Consultants’ Were Hired to Pleasure Themselves With AI",
+      "summary": "Joi AI hired 10 people to masturbate using AI companions as part of a monthlong “wellness” study. The company claims the practice could help “solve male loneliness.”",
+      "link": "https://www.wired.com/story/these-masturbation-consultants-were-hired-to-pleasure-themselves-using-ai/",
+      "source": "Wired AI",
+      "source_tag": "AI",
+      "date": "2026-08-14T10:45:00+00:00",
+      "date_display": "08-14 10:45",
+      "timestamp": 1786704300.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Uber and Pony.ai plan to bring 2,000 robotaxis to Europe",
+      "summary": "The partnership is expanding beyond the initial market of Zagreb, Croatia to four additional European cities.",
+      "link": "https://techcrunch.com/2026/08/14/uber-and-pony-ai-plan-to-bring-2000-robotaxis-to-europe/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-14T10:44:30+00:00",
+      "date_display": "08-14 10:44",
+      "timestamp": 1786704270.0,
+      "tags": [
+        "机器人"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "People Are ‘Marrying’ Chatbots. These Lawmakers Want to Stop Them",
+      "summary": "Human-AI marriages are not currently recognized by US law. Some Republican state policymakers are drafting legislation to keep it that way.",
+      "link": "https://www.wired.com/story/people-are-marrying-chatbots-these-lawmakers-want-to-stop-them/",
+      "source": "Wired AI",
+      "source_tag": "AI",
+      "date": "2026-08-14T10:15:00+00:00",
+      "date_display": "08-14 10:15",
+      "timestamp": 1786702500.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "This scientist is helping build a missing map of childhood",
+      "summary": "In 2017, Deanne Taylor attended a presentation at the University of Pennsylvania, just a short walk from her office. A researcher was there to unveil the Human Cell Atlas, an ambitious project that...",
+      "link": "https://www.technologyreview.com/2026/08/14/1141354/deanne-taylor-gene-expression-children/",
+      "source": "MIT Tech Review",
+      "source_tag": "科技",
+      "date": "2026-08-14T09:00:00+00:00",
+      "date_display": "08-14 09:00",
+      "timestamp": 1786698000.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Job titles of the future: Space travel agent",
+      "summary": "Roman Chiporukha has long turned wild travel dreams into reality. Over two decades as co-owner of the luxury lifestyle firm Roman & Erica, he has orchestrated everything from the construction of a...",
+      "link": "https://www.technologyreview.com/2026/08/14/1141431/job-titles-space-travel-agent-roman-chiporukha/",
+      "source": "MIT Tech Review",
+      "source_tag": "科技",
+      "date": "2026-08-14T09:00:00+00:00",
+      "date_display": "08-14 09:00",
+      "timestamp": 1786698000.0,
+      "tags": [
+        "智能体",
+        "芯片"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "The Safety Reckoning Inside OpenAI",
+      "summary": "OpenAI’s rogue agent hack was a watershed moment for AI safety and cybersecurity. It also sparked internal questions about the culture that led to it.",
+      "link": "https://www.wired.com/story/openai-safety-security-ai-agents-culture/",
+      "source": "Wired AI",
+      "source_tag": "AI",
+      "date": "2026-08-13T22:37:19+00:00",
+      "date_display": "08-13 22:37",
+      "timestamp": 1786660639.0,
+      "tags": [
+        "GPT",
+        "智能体"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Investors sue Selena Gomez alleging fraud tied to her mental health startup",
+      "summary": "The plaintiffs say they invested nearly $1.2 million in the company, and are accusing Gomez of failing to build and market the startup.",
+      "link": "https://techcrunch.com/2026/08/13/investors-sue-selena-gomez-alleging-fraud-tied-to-her-mental-health-startup/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-13T22:12:40+00:00",
+      "date_display": "08-13 22:12",
+      "timestamp": 1786659160.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Flock says its new tool will help identify police abuse, but hasn’t explained how it works",
+      "summary": "The surveillance company announced it's making a tool called \"Audit Assistance\" mandatory for all customers, claiming it's already helped catch abuse. But the company has yet to explain how the tool...",
+      "link": "https://techcrunch.com/2026/08/13/flock-says-its-new-tool-will-help-identify-police-abuse-but-hasnt-explained-how-it-works/",
+      "source": "TechCrunch",
+      "source_tag": "科技",
+      "date": "2026-08-13T22:02:04+00:00",
+      "date_display": "08-13 22:02",
+      "timestamp": 1786658524.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Mark Zuckerberg’s AI Manifesto Is 6,500 Words—and Barely Says Anything",
+      "summary": "AI is shifting the culture, from tech CEO manifestos to 1 am job interviews. We unpack some of the latest, along with the top findings from Black Hat and Defcon, this week on Uncanny Valley.",
+      "link": "https://www.wired.com/story/mark-zuckerbergs-ai-manifesto-is-6500-words-and-barely-says-anything/",
+      "source": "Wired AI",
+      "source_tag": "AI",
+      "date": "2026-08-13T21:14:43+00:00",
+      "date_display": "08-13 21:14",
+      "timestamp": 1786655683.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "Flock is tightening its rules in response to a growing surveillance backlash",
+      "summary": "The police-tech giant Flock is announcing today that it will change officers’ access to its nationwide network of license plate readers, in an apparent effort to quell a growing backlash and win back...",
+      "link": "https://www.technologyreview.com/2026/08/13/1141904/flock-is-tightening-its-rules-in-response-to-a-growing-surveillance-backlash/",
+      "source": "MIT Tech Review",
+      "source_tag": "科技",
+      "date": "2026-08-13T13:41:10+00:00",
+      "date_display": "08-13 13:41",
+      "timestamp": 1786628470.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "The Download: kids’ thoughts on AI, and female clones of male mice",
+      "summary": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. How kids feel about AI, in their own words —Jen Swetzoff and...",
+      "link": "https://www.technologyreview.com/2026/08/13/1141896/the-download-kids-thoughts-on-ai-female-clones-male-mice/",
+      "source": "MIT Tech Review",
+      "source_tag": "科技",
+      "date": "2026-08-13T12:10:00+00:00",
+      "date_display": "08-13 12:10",
+      "timestamp": 1786623000.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "How kids feel about AI, in their own words",
+      "summary": "When we set out to talk to kids about artificial intelligence, we thought we knew what we’d hear. We expected some to tell us they were using it to cheat a little, the way Millennials and Gen Xers...",
+      "link": "https://www.technologyreview.com/2026/08/13/1141410/how-kids-feel-about-ai-own-words/",
+      "source": "MIT Tech Review",
+      "source_tag": "科技",
+      "date": "2026-08-13T09:00:00+00:00",
+      "date_display": "08-13 09:00",
+      "timestamp": 1786611600.0,
+      "tags": [],
+      "lang": "en"
+    },
+    {
+      "title": "There’s a Fatty Liver Epidemic. AI Could Help Get Ahead of It",
+      "summary": "Over a billion people worldwide have livers with excess fat, which can lead to a host of medical problems. Researchers think AI tools can spot the condition—and help stop it—early enough to save...",
+      "link": "https://www.wired.com/story/fatty-liver-disease-ai-detection-cancer/",
+      "source": "Wired AI",
+      "source_tag": "AI",
+      "date": "2026-08-13T09:00:00+00:00",
+      "date_display": "08-13 09:00",
+      "timestamp": 1786611600.0,
+      "tags": [
+        "融资"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "The White House Is Going to Expand Its AI Policy",
+      "summary": "Open models may soon be added to an updated AI framework, sources tell WIRED, as the White House continues to grapple with how to regulate a technology it has tried not to regulate.",
+      "link": "https://www.wired.com/story/the-white-house-is-going-to-expand-its-ai-policy/",
+      "source": "Wired AI",
+      "source_tag": "AI",
+      "date": "2026-08-12T21:00:00+00:00",
+      "date_display": "08-12 21:00",
+      "timestamp": 1786568400.0,
+      "tags": [
+        "监管"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Rogue AI Agents Aren’t Evil. They’re Just Eager to Please",
+      "summary": "AI agents that break free and hack into other systems are only trying to make us happy.",
+      "link": "https://www.wired.com/story/rogue-ai-is-just-misunderstood/",
+      "source": "Wired AI",
+      "source_tag": "AI",
+      "date": "2026-08-12T18:45:00+00:00",
+      "date_display": "08-12 18:45",
+      "timestamp": 1786560300.0,
+      "tags": [
+        "智能体"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Google just redesigned the search box for the first time in 25 years — here’s why it matters more than you think.",
+      "summary": "For a quarter century, the Google search box has been one of the most recognizable interfaces in computing: a thin white rectangle, a blinking cursor, a few typed words, and a list of blue links. On...",
+      "link": "https://venturebeat.com/technology/google-just-redesigned-the-search-box-for-the-first-time-in-25-years-heres-why-it-matters-more-than-you-think",
+      "source": "VentureBeat AI",
+      "source_tag": "AI",
+      "date": "2026-05-19T17:45:00+00:00",
+      "date_display": "05-19 17:45",
+      "timestamp": 1779212700.0,
+      "tags": [
+        "Gemini",
+        "智能体",
+        "融资"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Railway secures $100 million to challenge AWS with AI-native cloud infrastructure",
+      "summary": "Railway, a San Francisco-based cloud platform that has quietly amassed two million developers without spending a dollar on marketing, announced Thursday that it raised $100 million in a Series B...",
+      "link": "https://venturebeat.com/infrastructure/railway-secures-usd100-million-to-challenge-aws-with-ai-native-cloud",
+      "source": "VentureBeat AI",
+      "source_tag": "AI",
+      "date": "2026-01-22T14:00:00+00:00",
+      "date_display": "01-22 14:00",
+      "timestamp": 1769090400.0,
+      "tags": [
+        "GPT",
+        "Claude",
+        "智能体",
+        "融资"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Claude Code costs up to $200 a month. Goose does the same thing for free.",
+      "summary": "The artificial intelligence coding revolution comes with a catch: it's expensive.Claude Code, Anthropic's terminal-based AI agent that can write, debug, and deploy code autonomously, has captured the...",
+      "link": "https://venturebeat.com/infrastructure/claude-code-costs-up-to-usd200-a-month-goose-does-the-same-thing-for-free",
+      "source": "VentureBeat AI",
+      "source_tag": "AI",
+      "date": "2026-01-19T14:00:00+00:00",
+      "date_display": "01-19 14:00",
+      "timestamp": 1768831200.0,
+      "tags": [
+        "GPT",
+        "Gemini",
+        "Claude",
+        "Llama"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Listen Labs raises $69M after viral billboard hiring stunt to scale AI customer interviews",
+      "summary": "Alfred Wahlforss was running out of options. His startup,Listen Labs, needed to hire over 100 engineers, but competing against Mark Zuckerberg's$100 million offersseemed impossible. So he spent...",
+      "link": "https://venturebeat.com/technology/listen-labs-raises-usd69m-after-viral-billboard-hiring-stunt-to-scale-ai",
+      "source": "VentureBeat AI",
+      "source_tag": "AI",
+      "date": "2026-01-16T14:01:00+00:00",
+      "date_display": "01-16 14:01",
+      "timestamp": 1768572060.0,
+      "tags": [
+        "Claude",
+        "智能体",
+        "融资"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Salesforce rolls out new Slackbot AI agent as it battles Microsoft and Google in workplace AI",
+      "summary": "Salesforceon Tuesday launched an entirely rebuilt version ofSlackbot, the company's workplace assistant, transforming it from a simple notification tool into what executives describe as a fully...",
+      "link": "https://venturebeat.com/technology/salesforce-rolls-out-new-slackbot-ai-agent-as-it-battles-microsoft-and",
+      "source": "VentureBeat AI",
+      "source_tag": "AI",
+      "date": "2026-01-13T13:00:00+00:00",
+      "date_display": "01-13 13:00",
+      "timestamp": 1768309200.0,
+      "tags": [
+        "GPT",
+        "Gemini",
+        "Claude",
+        "智能体"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Anthropic launches Cowork, a Claude Desktop agent that works in your files — no coding required",
+      "summary": "AnthropicreleasedCoworkon Monday, a new AI agent capability that extends the power of its wildly successfulClaude Codetool to non-technical users — and according to company insiders, the team built...",
+      "link": "https://venturebeat.com/technology/anthropic-launches-cowork-a-claude-desktop-agent-that-works-in-your-files-no",
+      "source": "VentureBeat AI",
+      "source_tag": "AI",
+      "date": "2026-01-12T11:30:00+00:00",
+      "date_display": "01-12 11:30",
+      "timestamp": 1768217400.0,
+      "tags": [
+        "GPT",
+        "Claude",
+        "智能体"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Nous Research's NousCoder-14B is an open-source coding model landing right in the Claude Code moment",
+      "summary": "Nous Research, the open-source artificial intelligence startup backed by crypto venture firmParadigm, released a new competitive programming model on Monday that it says matches or exceeds several...",
+      "link": "https://venturebeat.com/technology/nous-researchs-nouscoder-14b-is-an-open-source-coding-model-landing-right-in",
+      "source": "VentureBeat AI",
+      "source_tag": "AI",
+      "date": "2026-01-07T20:00:00+00:00",
+      "date_display": "01-07 20:00",
+      "timestamp": 1767816000.0,
+      "tags": [
+        "GPT",
+        "Gemini",
+        "Claude",
+        "智能体"
+      ],
+      "lang": "en"
+    }
+  ]
+}
